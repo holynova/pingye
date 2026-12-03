@@ -19,12 +19,23 @@ const examples = [
 ];
 const examplesById = new Map(examples.map(example=>[example.id,example]));
 
+function neutralPalette(colors) {
+  return {...colors, photoInk:'#f8f8f8', photoShade:'#181818', mat:colors.paper,
+    matText:colors.text, dot:colors.text+'25'};
+}
+
 const themes = {
+  porcelain: neutralPalette({name:'瓷白', bg:'#eeeeed', paper:'#fdfdfc', soft:'#f5f5f3', accent:'#e5e5e2', accentInk:'#272725', ink:'#dbdbd8', inkText:'#242423', text:'#262625', quiet:'#575754'}),
+  silver: neutralPalette({name:'雾银', bg:'#d8dcdf', paper:'#f4f6f7', soft:'#e4e8eb', accent:'#c1c8cd', accentInk:'#292f34', ink:'#65717a', inkText:'#fafbfc', text:'#2e353a', quiet:'#505a62'}),
+  graphite: neutralPalette({name:'石墨', bg:'#303236', paper:'#414449', soft:'#51555a', accent:'#c5c7ca', accentInk:'#282a2c', ink:'#282a2d', inkText:'#f1f2f3', text:'#f4f4f5', quiet:'#dcdddf'}),
+  carbon: neutralPalette({name:'炭黑', bg:'#141414', paper:'#202020', soft:'#2c2c2c', accent:'#404040', accentInk:'#f4f4f4', ink:'#191919', inkText:'#f0f0f0', text:'#ededed', quiet:'#c3c3c3'}),
   clay: {name:'砂岩', bg:'#e8e1d3', paper:'#faf4e7', soft:'#ddd7c4', accent:'#ac3b22', accentInk:'#fff7e9', ink:'#2d2a22', text:'#252119', quiet:'#625747'},
   moss: {name:'苔绿', bg:'#dde4d1', paper:'#f4f4e9', soft:'#c8d4b9', accent:'#3b5237', accentInk:'#f6f9e9', ink:'#273c29', text:'#263128', quiet:'#53664c'},
   ink: {name:'暗夜', bg:'#202723', paper:'#343e37', soft:'#445448', accent:'#e5ce73', accentInk:'#262c22', ink:'#141c17', text:'#fff6e4', quiet:'#d3d9c8'},
   plum: {name:'酒红', bg:'#2c1724', paper:'#483043', soft:'#5c3a51', accent:'#ad4b6f', accentInk:'#fff6f9', ink:'#201420', text:'#fff2f7', quiet:'#e5becf'},
   slate: {name:'江蓝', bg:'#dbe8f0', paper:'#f2f7fa', soft:'#bed6e6', accent:'#2e586e', accentInk:'#f5fbff', ink:'#233a4a', text:'#233b49', quiet:'#486472'},
+  jade: {name:'薄荷', bg:'#d7e8e1', paper:'#f2faf5', soft:'#bde4d6', accent:'#16705b', accentInk:'#f5fff9', ink:'#102f29', text:'#123c31', quiet:'#386455'},
+  amber: {name:'杏橙', bg:'#ecdfce', paper:'#fff7eb', soft:'#efcfb4', accent:'#b25434', accentInk:'#fff5eb', ink:'#302823', text:'#412f26', quiet:'#755643'},
   rose: {name:'珊瑚', bg:'#eed5cb', paper:'#fff2e5', soft:'#eed0b8', accent:'#a3312d', accentInk:'#fff4e5', ink:'#562c28', text:'#462722', quiet:'#785148'}
 };
 
@@ -82,7 +93,10 @@ const templates = [
   {name:'错位层叠', theme:'moss', description:'作品和数字卡错位叠放。'},
   {name:'产品发布', theme:'plum', description:'让产品图占据中心，用两侧卡片展示功能和规格。'},
   {name:'城市导览', theme:'slate', description:'用城市主图开场，接着展示地标、行程和路线。'},
-  {name:'参数速览', theme:'clay', description:'为产品或书籍突出关键参数与简介。'}
+  {name:'参数速览', theme:'clay', description:'为产品或书籍突出关键参数与简介。'},
+  {name:'公司档案',theme:'jade',description:'左页交代公司和年份，右页展开产品与使命。'},
+  {name:'模型规格',theme:'amber',description:'模型名、关键参数和能力说明分行展示。'},
+  {name:'图鉴网格',theme:'slate',description:'主卡占两行，条目从左到右排列。增减卡片会自动调整行列。'}
 ];
 
 const phoneSlots = [
@@ -108,7 +122,7 @@ const topicSlots = [
 ];
 
 const kinds = {
-  hero:{name:'身份', symbol:'image', title:'你的名字', subtitle:'职业或身份', detail:'', tone:'paper'},
+  hero:{name:'主标题', symbol:'image', title:'你的名字', subtitle:'职业或身份', detail:'', tone:'paper'},
   image:{name:'图片', symbol:'image', title:'新作品', subtitle:'', tone:'paper'},
   metric:{name:'数字', symbol:'number', title:'0', unit:'', subtitle:'成绩或数据', tone:'accent'},
   quote:{name:'文案', symbol:'text', title:'写下一句介绍。', subtitle:'关于我', tone:'paper'},
@@ -195,6 +209,10 @@ function readDraft(id) {
 
 function current() { return draft.template; }
 function activeTheme(doc=draft) { return doc.themeOverrides[doc.template] || templates[doc.template].theme; }
+function activePalette(doc=draft) {
+  const key=activeTheme(doc);
+  return themes[key] || doc.photoPalettes?.[key] || themes[templates[doc.template].theme];
+}
 function shape(doc=draft) { return doc.ratio==='wide' ? {w:1152,h:648} : {w:648,h:1152}; }
 function cardById(id) { return draft.cards.find(card=>card.id===id); }
 
@@ -227,8 +245,18 @@ function createImage(key,source) {
 }
 
 function restoreUploads(doc) {
-  return Promise.all(doc.cards.filter(card=>card.upload && card.image)
-    .map(card=>createImage(card.image,card.upload)));
+  return Promise.all(doc.cards.map(async card=>{
+    if (card.subject?.mask) await createImage(card.subject.mask,card.subject.mask);
+    if (!card.image || photos.has(card.image)) return;
+    if (card.upload) return createImage(card.image,card.upload);
+    if (card.storedImage) {
+      try {
+        const source=await readPhoto(card.image);
+        if (source && await createImage(card.image,source)) return;
+      } catch {}
+      notice('部分本地图片无法读取，可选择图片卡重新上传');
+    }
+  }));
 }
 
 function remember(before) {
@@ -409,6 +437,51 @@ function specsGrid(output,rest,region,gap,portrait,cards) {
   pack(output,other,support,gap);
 }
 
+function profileGrid(output,rest,region,gap,portrait,cards,index) {
+  const numbers=rest.filter(i=>cards[i].type==='metric');
+  const body=rest.filter(i=>cards[i].type!=='metric');
+  if (index===9) {
+    const [lead,details]=body.length?divided(region,portrait?'h':'w',.49,gap):[region,null];
+    const [cover,years]=numbers.length?divided(lead,'h',.68,gap):[lead,null];
+    pack(output,[0],cover,gap);
+    pack(output,numbers,years,gap);
+    pack(output,body,details,gap);
+  } else {
+    const [lead,details]=divided(region,'h',portrait?.29:.37,gap);
+    pack(output,[0],lead,gap);
+    const [specs,notes]=numbers.length && body.length?divided(details,'h',.44,gap):[details,details];
+    pack(output,numbers,specs,gap);
+    pack(output,body,notes,gap);
+  }
+}
+
+function catalogGrid(output,rest,region,gap) {
+  if (rest.length<8) {
+    const [cover,body]=divided(region,'h',.4,gap);
+    pack(output,[0],cover,gap);
+    pack(output,rest,body,gap);
+    return;
+  }
+  // The cover occupies four cells. Share spare width across each row so the final row is full.
+  const cells=rest.length+4;
+  const columns=Math.max(3,Math.round(Math.sqrt(cells*region.w/region.h/1.4)));
+  const rows=Math.ceil(cells/columns);
+  const height=(region.h-(rows-1)*gap)/rows;
+  const coverWidth=2*(region.w+gap)/columns-gap;
+  output[0]={x:region.x,y:region.y,w:coverWidth,h:2*height+gap,r:0,z:0};
+  let next=0;
+  for (let row=0;row<rows;row++) {
+    const besideCover=row<2;
+    const rowCells=Math.floor(cells/rows)+(row<cells%rows?1:0);
+    const items=rowCells-(besideCover?2:0);
+    const offset=besideCover?coverWidth+gap:0;
+    const width=(region.w-offset-(items-1)*gap)/items;
+    for (let col=0;col<items;col++) {
+      output[rest[next++]]={x:region.x+offset+col*(width+gap),y:region.y+row*(height+gap),w:width,h:height,r:0,z:0};
+    }
+  }
+}
+
 function layoutPoster(doc=draft) {
   const {w,h}=shape(doc);
   const count=doc.cards.length;
@@ -418,7 +491,7 @@ function layoutPoster(doc=draft) {
   if (count===8 && index<3) {
     return (portrait?phoneSlots:slots)[index].map(slot=>slotBox(slot,w,h,portrait?16:8));
   }
-  if (count===8 && index>=6) {
+  if (count===8 && index>=6 && index<=8) {
     return topicSlots[index-6][doc.ratio].map(slot=>slotBox(slot,w,h,portrait?16:8));
   }
   if (count===8 && !portrait && index>=3 && index<6 && (index!==4 || doc.cards[3].type==='metric')) {
@@ -443,6 +516,10 @@ function layoutPoster(doc=draft) {
     metricGrid(output,rest,region,gap,portrait,doc.cards);
   } else if (index===6) {
     productGrid(output,rest,region,gap,portrait);
+  } else if (index===9 || index===10) {
+    profileGrid(output,rest,region,gap,portrait,doc.cards,index);
+  } else if (index===11) {
+    catalogGrid(output,rest,region,gap);
   } else if (index===8) {
     specsGrid(output,rest,region,gap,portrait,doc.cards);
   } else {
@@ -519,16 +596,74 @@ function photoPlacement(image,frame,view) {
   return {x,y,w,h};
 }
 
-function surface(ctx, bg, w,h, pattern) {
-  ctx.fillStyle = bg;
+function surface(ctx, palette, w,h, pattern) {
+  ctx.fillStyle = palette.bg;
   ctx.fillRect(0,0,w,h);
   if (!pattern) return;
-  ctx.fillStyle = '#8d44331c';
+  ctx.fillStyle = palette.dot ?? '#8d44331c';
   for (let x=10; x<w; x+=18) for (let y=10; y<h; y+=18) {
     ctx.beginPath();
     ctx.arc(x,y,.85,0,Math.PI*2);
     ctx.fill();
   }
+}
+
+const textureNames={none:'无纹理',arcs:'弧线',rays:'放射',dots:'点阵',hatch:'斜纹',waves:'水波'};
+const textureSpacing=[1.8,1.35,1,.78,.62];
+const spacingNames=['疏','较疏','标准','较密','密'];
+function cardTexture(card,layout) {
+  if (Object.hasOwn(textureNames,card.texture)) return card.texture;
+  if (card.type==='hero' && !card.image) {
+    if (layout===9) return 'arcs';
+    if (layout===10) return 'rays';
+  }
+  return 'none';
+}
+
+function drawTexture(ctx,pattern,w,h,color,card) {
+  if (pattern==='none') return;
+  const strength=clamp(Number(card.textureStrength??28),0,100);
+  const spacing=textureSpacing[card.textureDensity??2]??1;
+  const step=18*spacing;
+  ctx.save();
+  ctx.globalAlpha=strength/100;
+  ctx.strokeStyle=ctx.fillStyle=color;
+  ctx.lineWidth=1.15;
+  ctx.beginPath();
+  if (pattern==='arcs') {
+    for (let n=0;n<23;n+=spacing) {
+      const rx=w*(.12+n*.018),ry=h*(.42+n*.017);
+      ctx.moveTo(w*.86+rx*Math.cos(-.36),-h*.08+rx*Math.sin(-.36));
+      ctx.ellipse(w*.86,-h*.08,rx,ry,-.36,0,Math.PI*2);
+    }
+  } else if (pattern==='rays') {
+    const count=Math.round(46/spacing);
+    for (let n=0;n<count;n++) {
+      const angle=n*2*Math.PI/count;
+      ctx.moveTo(w*.83+Math.cos(angle)*h*.23,h*.06+Math.sin(angle)*h*.23);
+      ctx.lineTo(w*.83+Math.cos(angle+.21)*h*.78,h*.06+Math.sin(angle+.21)*h*.78);
+    }
+  } else if (pattern==='dots') {
+    for (let y=step/2;y<h;y+=step) for (let x=step/2;x<w;x+=step) {
+      ctx.moveTo(x+1.5,y);
+      ctx.arc(x,y,1.5,0,Math.PI*2);
+    }
+  } else if (pattern==='hatch') {
+    for (let x=-h;x<w;x+=step) {
+      ctx.moveTo(x,h);ctx.lineTo(x+h,0);
+    }
+  } else if (pattern==='waves') {
+    const wave=Math.max(22,Math.min(w,h)*.29);
+    for (let y=-step;y<h+step;y+=step) {
+      ctx.moveTo(0,y);
+      for (let x=0;x<w;x+=wave) {
+        ctx.bezierCurveTo(x+wave*.3,y-wave*.36,x+wave*.7,y+wave*.36,x+wave,y);
+      }
+    }
+  }
+  if (pattern==='dots') ctx.fill();
+  else ctx.stroke();
+  ctx.restore();
 }
 
 function paint(ctx, card, w, h, palette, i) {
@@ -538,7 +673,7 @@ function paint(ctx, card, w, h, palette, i) {
   const pad = clamp(Math.min(w,h)*.12,9,25);
   const bw = w-pad*2;
   const base = palette[card.tone] || palette.paper;
-  const ink = card.tone === 'accent' ? palette.accentInk : card.tone === 'ink' ? '#fff6e7' : palette.text;
+  const ink = card.tone === 'accent' ? palette.accentInk : card.tone === 'ink' ? (palette.inkText ?? '#fff6e7') : palette.text;
   const secondary = card.tone === 'accent' || card.tone === 'ink' ? ink : palette.quiet;
   const photo = photos.get(card.image);
   ctx.save();
@@ -548,37 +683,55 @@ function paint(ctx, card, w, h, palette, i) {
   ctx.fillStyle = base;
   ctx.fillRect(0,0,w,h);
 
+  const pattern=cardTexture(card,i);
+  if (card.type!=='hero' && card.type!=='image') drawTexture(ctx,pattern,w,h,ink,card);
+
   if (card.type === 'hero' || card.type === 'image') {
     const frame=photoFrame(w,h,i);
     const mat=frame.caption;
+    const photoInk=palette.photoInk ?? '#fff5e5';
     if (collage) {
-      ctx.fillStyle = '#fff1db';
+      ctx.fillStyle = palette.mat ?? '#fff1db';
       ctx.fillRect(0,0,w,h);
     }
+    const foreground=photo && activeForeground(card,photo);
     if (photo && frame.w>0 && frame.h>0) {
       ctx.save();
       ctx.beginPath();
       ctx.rect(frame.x,frame.y,frame.w,frame.h);
       ctx.clip();
       const box=photoPlacement(photo,frame,photoView(card,frame,i));
-      ctx.drawImage(photo,box.x,box.y,box.w,box.h);
-      if (card.type === 'hero' || !collage) {
+      if (foreground) fillSubjectBackground(ctx,frame,card.subject);
+      ctx.drawImage(foreground||photo,box.x,box.y,box.w,box.h);
+      if (!foreground && (card.type === 'hero' || !collage)) {
         const shade = ctx.createLinearGradient(0,h*.2,0,h-mat);
-        shade.addColorStop(0,'#18150b00');
-        shade.addColorStop(1,card.type === 'hero'?'#20190dd9':'#141611de');
+        shade.addColorStop(0,(palette.photoShade??'#18150b')+'00');
+        shade.addColorStop(1,card.type === 'hero'?(palette.photoShade??'#20190d')+'d9':(palette.photoShade??'#141611')+'de');
         ctx.fillStyle=shade;
         ctx.fillRect(0,0,w,h);
       }
-      if (card.type === 'hero' && w>h*1.8) {
+      if (!foreground && card.type === 'hero' && w>h*1.8) {
         const shade=ctx.createLinearGradient(0,0,w*.72,0);
-        shade.addColorStop(0,'#211b16aa');
-        shade.addColorStop(1,'#211b1600');
+        shade.addColorStop(0,(palette.photoShade??'#211b16')+'aa');
+        shade.addColorStop(1,(palette.photoShade??'#211b16')+'00');
         ctx.fillStyle=shade;
         ctx.fillRect(0,0,w,h);
       }
       ctx.restore();
     }
 
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(frame.x,frame.y,frame.w,frame.h);
+    ctx.clip();
+    drawTexture(ctx,pattern,w,h,photo?photoInk:ink,card);
+    ctx.restore();
+    // Keep the chosen backdrop intact. Only the lettering needs a contrasting edge.
+    if (foreground && (!collage || card.type==='hero')) {
+      ctx.shadowColor='#242424';
+      ctx.shadowBlur=3;
+      ctx.shadowOffsetY=1;
+    }
     if (card.type === 'hero') {
       const ideal=clamp(Math.min(w*.24,h*.40),23,106);
       ctx.font='750 '+ideal+'px Geist, "PingFang SC", "Microsoft YaHei", sans-serif';
@@ -587,7 +740,7 @@ function paint(ctx, card, w, h, palette, i) {
       const small = clamp(Math.min(w*.07,h*.10),11,26);
       const label = clamp(Math.min(w*.06,h*.072),9,14);
       const titleY = h-mat-pad-small-big-7;
-      const onPhoto = photo ? '#fff5e5' : ink;
+      const onPhoto = photo ? photoInk : ink;
       text(ctx,card.detail,pad,titleY-label-10,bw,{size:label,weight:600,color:onPhoto});
       text(ctx,card.title,pad,titleY,bw,{size:big,weight:750,color:onPhoto});
       text(ctx,card.subtitle,pad,h-mat-pad-small,bw,{size:small,weight:500,color:onPhoto});
@@ -595,10 +748,10 @@ function paint(ctx, card, w, h, palette, i) {
       const title = clamp(Math.min(w*.10,h*.20),11,25);
       const caption = clamp(Math.min(w*.055,h*.11),8,12);
       if (collage) {
-        text(ctx,card.title,frame.x+4,h-mat-frame.x*.24,Math.max(1,frame.w-8),{size:Math.min(title,mat*.67),weight:700,color:'#432a23'});
+        text(ctx,card.title,frame.x+4,h-mat-frame.x*.24,Math.max(1,frame.w-8),{size:Math.min(title,mat*.67),weight:700,color:palette.matText??'#432a23'});
       } else {
-        text(ctx,card.title,pad,h-pad-title,bw,{size:title,weight:700,color:photo?'#fff6e8':ink});
-        if (h>104) text(ctx,card.subtitle,pad,h-pad-title-caption-5,bw,{size:caption,weight:530,color:photo?'#fff6e8':secondary});
+        text(ctx,card.title,pad,h-pad-title,bw,{size:title,weight:700,color:photo?(palette.photoInk??'#fff6e8'):ink});
+        if (h>104) text(ctx,card.subtitle,pad,h-pad-title-caption-5,bw,{size:caption,weight:530,color:photo?(palette.photoInk??'#fff6e8'):secondary});
       }
     }
   } else if (card.type === 'metric') {
@@ -626,7 +779,7 @@ function paint(ctx, card, w, h, palette, i) {
     text(ctx,card.subtitle,pad,h-pad-label,bw,{size:label,weight:580,color:secondary});
   } else if (card.type === 'quote') {
     const label = clamp(Math.min(w*.06,h*.15),10,15);
-    const size = clamp(Math.min(w*.095,(h-pad*2-label-9)/2.2),11,44);
+    const size = clamp(Math.min(w*(i===11?.14:.095),(h-pad*2-label-9)/2.2),11,44);
     text(ctx,card.subtitle,pad,pad,bw,{size:label,weight:580,color:secondary});
     text(ctx,card.title,pad,pad+label+7,bw,{size,weight:680,color:ink,lines:2,spacing:1.12});
   } else if (card.type === 'tags') {
@@ -650,7 +803,9 @@ function paint(ctx, card, w, h, palette, i) {
     }
   } else {
     const label = clamp(Math.min(w*.063,h*.21),9,15);
-    const title = clamp(Math.min(w*.10,h*.26),11,27);
+    const ideal = clamp(Math.min(w*.10,h*.26),11,27);
+    ctx.font='660 '+ideal+'px Geist, "PingFang SC", "Microsoft YaHei", sans-serif';
+    const title=Math.min(ideal,Math.max(10,ideal*bw/Math.max(1,ctx.measureText(card.title).width)));
     const groupHeight = title + label + 3;
     const y = Math.max(5,(h-groupHeight)/2);
     text(ctx,card.subtitle,pad,y,bw,{size:label,weight:500,color:secondary});
@@ -660,7 +815,7 @@ function paint(ctx, card, w, h, palette, i) {
   ctx.restore();
 }
 
-function cardBitmap(card,w,h,scale,palette=themes[activeTheme()],index=current()) {
+function cardBitmap(card,w,h,scale,palette=activePalette(),index=current()) {
   const canvas = document.createElement('canvas');
   canvas.width = Math.max(1,Math.ceil(w*scale));
   canvas.height = Math.max(1,Math.ceil(h*scale));
@@ -686,9 +841,10 @@ function renderPoster() {
   viewScale=Math.min(wrap.clientWidth/w,maxHeight/h)*zoom;
   artboard.style.width=w*viewScale+'px';
   artboard.style.height=h*viewScale+'px';
-  artboard.style.background=themes[activeTheme()].bg;
+  const palette=activePalette();
+  artboard.style.background=palette.bg;
   if (current()===3) {
-    artboard.style.backgroundImage='radial-gradient(#8d44331c .75px,transparent .75px)';
+    artboard.style.backgroundImage='radial-gradient('+(palette.dot??'#8d44331c')+' .75px,transparent .75px)';
     artboard.style.backgroundSize=18*viewScale+'px '+18*viewScale+'px';
     artboard.style.backgroundPosition=viewScale+'px '+viewScale+'px';
   }
@@ -751,14 +907,42 @@ function panelButton(action,label,glyph,extra='') {
   return '<button type="button" class="panel-btn '+extra+'" data-action="'+action+'">'+icon(glyph)+label+'</button>';
 }
 
+function textureControls(card) {
+  const selectedPattern=cardTexture(card,current());
+  const presets=Object.entries(textureNames).map(([key,label])=>
+    '<button type="button" class="preset texture-option" data-texture="'+key+'" aria-pressed="'+(selectedPattern===key)+'">'+
+    '<canvas width="144" height="52" aria-hidden="true"></canvas><span>'+label+'</span></button>').join('');
+  const modified=['texture','textureDensity','textureStrength'].some(key=>Object.hasOwn(card,key));
+  let html='<section class="rail-section textures" aria-label="卡片纹理"><div class="texture-head"><span class="setting-title">卡片纹理</span>'+
+    '<button type="button" class="texture-reset" data-action="reset-texture" '+(modified?'':'disabled')+'>恢复版式默认</button></div>'+
+    '<div class="texture-options">'+presets+'</div>';
+  if (selectedPattern!=='none') {
+    const strength=Number(card.textureStrength??28),density=Number(card.textureDensity??2);
+    html+='<label class="texture-slider">浓淡<input type="range" data-field="textureStrength" aria-label="纹理浓淡" min="0" max="100" value="'+strength+'"><output>'+strength+'%</output></label>'+
+      '<label class="texture-slider">疏密<input type="range" data-field="textureDensity" aria-label="纹理疏密" min="0" max="4" value="'+density+'"><output>'+spacingNames[density]+'</output></label>';
+  }
+  return html+'</section>';
+}
+
+function paintTextureChoices(side) {
+  const palette=activePalette();
+  for (const button of side.querySelectorAll('[data-texture]')) {
+    const canvas=button.querySelector('canvas');
+    const ctx=canvas.getContext('2d');
+    ctx.fillStyle=palette.ink;
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    drawTexture(ctx,button.dataset.texture,canvas.width,canvas.height,palette.inkText??'#fff5e5',{textureStrength:72});
+  }
+}
+
 function renderPanel() {
   const side=stage.querySelector('.right');
   const card=cardById(selected);
   if (!card) {
-    const choices=Object.entries(themes).map(([name,t])=>'<button type="button" class="preset" data-theme="'+name+'" aria-pressed="'+
+    const choices=Object.entries({...draft.photoPalettes,...themes}).map(([name,t])=>'<button type="button" class="preset" data-theme="'+name+'" aria-pressed="'+
       (activeTheme()===name)+'"><span class="swatches">'+[t.ink,t.soft,t.accent,t.paper].map(color=>'<i style="background:'+color+'"></i>').join('')+
-      '</span><span>'+t.name+'</span></button>').join('');
-    side.innerHTML='<div class="rail-title"><h2>画布设置</h2></div><span class="setting-title">配色</span><div class="presets">'+choices+
+      '</span><span>'+escapeHTML(t.name)+'</span></button>').join('');
+    side.innerHTML='<div class="rail-title"><h2>画布设置</h2></div><span class="setting-title">配色</span>'+panelButton('palette','从图片取色','image','photo-action palette-launch')+'<div class="presets">'+choices+
       '</div><div class="rail-section"><span class="setting-title">'+templates[current()].name+'</span><p class="quiet">'+
       templates[current()].description+'</p></div>';
     return;
@@ -769,21 +953,26 @@ function renderPanel() {
       field('单位','text','unit',card.unit,'maxlength="8"')+'</div>';
   } else if (card.type==='quote' || card.type==='tags') {
     html+='<label class="field"><span>'+(card.type==='tags'?'标签（用顿号分隔）':'文案')+
-      '</span><textarea data-field="title" maxlength="100">'+escapeHTML(card.title)+'</textarea></label>';
+      '</span><textarea data-field="title" >'+escapeHTML(card.title)+'</textarea></label>';
   } else {
-    html+=field(card.type==='hero'?'姓名':card.type==='link'?'地址':'标题','text','title',card.title,'maxlength="48"');
+    html+=field(card.type==='hero'?'主标题':card.type==='link'?'地址':'标题','text','title',card.title);
   }
-  html+=field(card.type==='hero'?'身份':'说明','text','subtitle',card.subtitle,'maxlength="52"');
-  if (card.type==='hero') html+=field('工作室名','text','detail',card.detail,'maxlength="36"');
+  html+=field(card.type==='hero'?'副标题':'说明','text','subtitle',card.subtitle);
+  if (card.type==='hero') html+=field('眉题','text','detail',card.detail,'maxlength="36"');
   const canUpload=card.type==='image' || card.type==='hero';
   if (canUpload) {
-    if (photos.has(card.image)) html+=panelButton('crop','裁剪图片','crop','photo-action');
+    if (photos.has(card.image)) {
+      html+=panelButton('subject','主体与背景','layers','photo-action');
+      html+=panelButton('crop','裁剪图片','crop');
+      html+=panelButton('palette','用此图配色','grid');
+    }
     html+=panelButton('upload',card.image?'替换图片':'上传图片','image');
   } else {
     const tones=Object.entries({paper:'浅色',soft:'柔和',accent:'主题色',ink:'深色'});
     html+='<label class="field"><span>底色</span><select data-field="tone">'+tones.map(([key,label])=>
       '<option value="'+key+'"'+(card.tone===key?' selected':'')+'>'+label+'</option>').join('')+'</select></label>';
   }
+  html+=textureControls(card);
   html+='<div class="rail-section">';
   const choices=draft.cards.filter(other=>other.id!==card.id);
   if (choices.length) {
@@ -792,6 +981,7 @@ function renderPanel() {
   }
   html+=panelButton('remove','删除卡片','close','danger')+'</div>';
   side.innerHTML=html;
+  paintTextureChoices(side);
 }
 
 function renderChrome() {
@@ -803,6 +993,7 @@ function renderChrome() {
     '<div class="project"><span class="project-name"></span> <span class="app-version">v__APP_VERSION__</span></div><div class="top-actions"><button class="plain examples-action" type="button" data-action="examples" aria-haspopup="dialog">'+icon('grid')+'样例</button><a class="plain repo-link" href="https://github.com/holynova/pingye" aria-label="GitHub 仓库">'+icon('link')+'<span>GitHub</span></a>'+iconButton('undo','undo','撤销')+iconButton('redo','redo','重做')+
     '<button class="action" data-action="export">'+icon('download')+'导出 PNG</button></div></header>'+
     '<main class="shell"><aside class="left" aria-label="卡片"><div class="rail-title"><h2>卡片 <span class="card-count"></span></h2></div>'+
+    '<button type="button" class="panel-btn bulk-launch" data-action="bulk" aria-haspopup="dialog">'+icon('layers')+'批量导入</button>'+
     '<div class="add-wrap"><button class="panel-btn add-card" data-action="add" aria-expanded="false" aria-controls="card-types">'+icon('plus')+
     '添加卡片</button><div class="add-menu" id="card-types" hidden>'+menu+'</div></div><div class="list"></div></aside>'+
     '<section class="workspace" aria-label="海报画布"><div class="canvas-bar"><span class="bar-label">版式</span>'+
@@ -897,6 +1088,26 @@ function removeCard() {
   notice('已删除 · '+draft.cards.length+' 张卡片');
 }
 
+async function preparePhoto(file) {
+  const objectURL=URL.createObjectURL(file);
+  const key='upload-'+crypto.randomUUID();
+  try {
+    const image=await createImage(key+'-source',objectURL);
+    if (!image) throw new Error('图片无法读取');
+    const scale=Math.min(1,1600/Math.max(image.width,image.height));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(image.width*scale));
+    canvas.height=Math.max(1,Math.round(image.height*scale));
+    canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+    const source=canvas.toDataURL('image/webp',.83);
+    if (!await createImage(key,source)) throw new Error('图片无法解码');
+    return {image:key,upload:source};
+  } finally {
+    URL.revokeObjectURL(objectURL);
+    photos.delete(key+'-source');
+  }
+}
+
 function replaceImage() {
   const input=document.createElement('input');
   const id=selected;
@@ -906,24 +1117,15 @@ function replaceImage() {
   input.addEventListener('change',async ()=>{
     const file=input.files[0];
     if (!file) return;
-    const objectURL=URL.createObjectURL(file);
-    const key='upload-'+Date.now()+'-'+Math.random().toString(36).slice(2,6);
     try {
-      const image=await createImage(key+'-source',objectURL);
-      if (!image) { notice('浏览器无法打开这张图片'); return; }
-      const scale=Math.min(1,1600/Math.max(image.width,image.height));
-      const canvas=document.createElement('canvas');
-      canvas.width=Math.max(1,Math.round(image.width*scale));
-      canvas.height=Math.max(1,Math.round(image.height*scale));
-      canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
-      const source=canvas.toDataURL('image/webp',.85);
-      await createImage(key,source);
+      const photo=await preparePhoto(file);
       if (documentId!==activeDocument || !cardById(id)) return;
-      change(()=>Object.assign(cardById(id),{image:key,upload:source,focus:50,focusY:50,imageFit:'cover',imageZoom:1}));
-    } finally {
-      URL.revokeObjectURL(objectURL);
-      photos.delete(key+'-source');
-    }
+      change(()=>{
+        const target=cardById(id);
+        delete target.subject;
+        Object.assign(target,photo,{storedImage:false,focus:50,focusY:50,imageFit:'cover',imageZoom:1});
+      });
+    } catch { notice('浏览器无法打开这张图片'); }
   },{once:true});
   input.click();
 }
@@ -931,13 +1133,13 @@ function replaceImage() {
 function posterCanvas(doc,scale) {
   const {w,h}=shape(doc);
   const index=doc.template;
-  const palette=themes[activeTheme(doc)];
+  const palette=activePalette(doc);
   const canvas=document.createElement('canvas');
   canvas.width=Math.round(w*scale);
   canvas.height=Math.round(h*scale);
   const ctx=canvas.getContext('2d');
   ctx.scale(scale,scale);
-  surface(ctx,palette.bg,w,h,index===3);
+  surface(ctx,palette,w,h,index===3);
   const composition=layoutPoster(doc).map((box,i)=>({box,card:doc.cards[i]})).sort((a,b)=>a.box.z-b.box.z);
   for (const {box,card} of composition) {
     ctx.save();
@@ -987,7 +1189,15 @@ function perform(action) {
     case 'remove': removeCard(); break;
     case 'upload': replaceImage(); break;
     case 'crop': openCrop(); break;
+    case 'subject': openSubject(); break;
+    case 'palette': openPhotoPalette(); break;
     case 'examples': openExamples(); break;
+    case 'bulk': openBulk(); break;
+    case 'reset-texture': {
+      const card=cardById(selected);
+      if (card) change(()=>{delete card.texture;delete card.textureStrength;delete card.textureDensity;});
+      break;
+    }
     case 'zoom-in': case 'zoom-out': case 'fit':
       zoom=action==='fit'?1:clamp(Math.round((zoom+(action==='zoom-in'?.15:-.15))*100)/100,.55,1.25);
       renderControls();
@@ -1000,6 +1210,10 @@ stage.addEventListener('click',event=>{
   const button=event.target.closest('button');
   if (button?.disabled) return;
   if (button?.dataset.action) perform(button.dataset.action);
+  else if (button?.dataset.texture && cardById(selected)) {
+    change(()=>{cardById(selected).texture=button.dataset.texture;});
+    stage.querySelector('[data-texture="'+button.dataset.texture+'"]')?.focus({preventScroll:true});
+  }
   else if (button?.dataset.kind) addCard(button.dataset.kind);
   else if (button?.dataset.select) selectCard(button.dataset.select);
   else if (button?.dataset.tile) selectCard(button.dataset.tile);
@@ -1036,6 +1250,17 @@ stage.addEventListener('input',event=>{
   const card=cardById(selected);
   if (!input.dataset.field || !card) return;
   if (!fieldBefore) fieldBefore=clone(draft);
+  if (input.type==='range') {
+    const key=input.dataset.field;
+    card[key]=Number(input.value);
+    input.nextElementSibling.value=key==='textureStrength'?input.value+'%':spacingNames[card[key]];
+    stage.querySelector('[data-action="reset-texture"]').disabled=false;
+    const index=draft.cards.indexOf(card),box=boxesOnScreen[index];
+    const tile=stage.querySelectorAll('.tile')[index];
+    if (box && tile) tile.replaceChildren(cardBitmap(card,box.w,box.h,Math.max(.56,viewScale*Math.min(devicePixelRatio,2))));
+    saveDraft();
+    return;
+  }
   card[input.dataset.field]=input.value;
   renderPoster();
   renderList();
@@ -1044,7 +1269,7 @@ stage.addEventListener('input',event=>{
 stage.addEventListener('change',event=>{
   const input=event.target;
   if (input.dataset.swap!==undefined && input.value) swapWith(selected,input.value);
-  if (input.dataset.field && input.tagName==='SELECT') finishField();
+  if (input.dataset.field && (input.tagName==='SELECT' || input.type==='range')) finishField();
 });
 
 stage.addEventListener('pointerdown',event=>{
@@ -1078,7 +1303,7 @@ stage.addEventListener('pointerup',event=>finishDrag(event,false));
 stage.addEventListener('pointercancel',event=>finishDrag(event,true));
 
 document.addEventListener('keydown',event=>{
-  if (cropSession || examplesDialog.open) return;
+  if (cropSession || examplesDialog.open || bulkDialog.open || subjectDialog.open || paletteDialog.open) return;
   if (event.key==='Escape' && menuOpen) { openAddMenu(false,true); return; }
   if (/^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName) || event.target.isContentEditable) return;
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase()==='z') {
@@ -1129,7 +1354,7 @@ function openCrop() {
 
   const frame=photoFrame(box.w,box.h,current());
   if (frame.w<=0 || frame.h<=0) return;
-  const palette=themes[activeTheme()];
+  const palette=activePalette();
   const view=photoView(card,frame,current());
   const imageAspect=image.width/image.height;
   const frameAspect=frame.w/frame.h;
@@ -1139,8 +1364,11 @@ function openCrop() {
     recommended:card.type!=='hero' && Math.min(frameAspect/imageAspect,imageAspect/frameAspect)<.72?'contain':'cover',
     opener:document.activeElement
   };
-  cropPreview.style.background=current()===3?'#fff1db':palette[card.tone]||palette.paper;
-  cropPhoto.src=image.src;
+  cropPreview.style.background=current()===3?(palette.mat??'#fff1db'):palette[card.tone]||palette.paper;
+  const foreground=activeForeground(card,image);
+  if (foreground) cropPreview.style.background=card.subject.mode==='solid'?card.subject.start:
+    'linear-gradient('+card.subject.start+', '+card.subject.end+')';
+  cropPhoto.src=foreground?foreground.toDataURL('image/png'):image.src;
   cropGhost.src=image.src;
   cropDialog.showModal();
   measureCrop();
@@ -1354,11 +1582,15 @@ function openExamples() {
       button.dataset.example=example.id;
       const cover=document.createElement('span');
       cover.className='example-cover';
-      cover.style.background=themes[activeTheme(doc)].bg;
+      cover.style.background=activePalette(doc).bg;
       cover.append(canvas);
       const name=document.createElement('span');
       name.className='example-name';
       name.textContent=example.name;
+      const count=document.createElement('span');
+      count.className='example-count';
+      count.textContent=doc.cards.length+' 张';
+      name.append(count);
       button.append(cover,name);
       items.append(button);
     }
@@ -1397,6 +1629,12 @@ examplesDialog.addEventListener('click',event=>{
   if (button?.dataset.example) changeDocument(button.dataset.example);
 });
 
+/* BULK IMPORT */
+
+/* SUBJECT EDITOR */
+
+/* PHOTO PALETTE */
+
 async function init() {
   await Promise.all([
     ...Object.entries(imageSources).map(([key,source])=>createImage(key,source)),
@@ -1405,6 +1643,20 @@ async function init() {
   ]);
   renderChrome();
   refresh();
+  function openLinkedView() {
+    const route=new URLSearchParams(location.hash.slice(1));
+    if (route.has('bulk') && !bulkDialog.open) openBulk();
+    const sample=route.get('example');
+    if (examplesById.has(sample)) {
+      if (bulkDialog.open) bulkDialog.close();
+      changeDocument(sample);
+      const id=route.get('card');
+      if (id && cardById(id)) selectCard(id);
+    }
+    if (route.has('palette') && !paletteDialog.open) openPhotoPalette();
+  }
+  openLinkedView();
+  window.addEventListener('hashchange',openLinkedView);
   const url=new URL(location);
   if (url.searchParams.has('v')) {
     url.searchParams.delete('v');

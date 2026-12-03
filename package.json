@@ -1,17 +1,20 @@
 {
   "name": "pingye",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "A browser-based Bento poster editor for personal introductions and portfolios.",
   "repository": "https://github.com/holynova/pingye",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node --check src/app.js && npm run build",
+    "check": "node --check src/app.js && node --check src/bulk.js && node --check src/palette.js && node --check src/subject.js && node --check src/subject/worker.mjs && npm run build",
     "dev": "npm run build && wrangler dev --config wrangler.jsonc",
     "deploy:check": "npm run build && wrangler deploy --dry-run --config wrangler.jsonc"
   },
   "devDependencies": {
     "wrangler": "4.162.0"
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.22.0"
   }
 }

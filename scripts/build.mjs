@@ -1,4 +1,4 @@
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 const read = (path, encoding) => readFile(new URL(path, root), encoding);
@@ -22,9 +22,15 @@ const font = asDataUrl('font/woff2', await read('src/fonts/geist-latin.woff2'));
 const face = '@font-face{font-family:Geist;font-style:normal;font-weight:400 900;font-display:swap;src:url(' +
   font + ') format("woff2")}';
 const fontLicense = await read('src/fonts/OFL.txt', 'utf8');
+const subject=await read('src/subject.js','utf8');
+const palette=await read('src/palette.js','utf8');
+const bulk = await read('src/bulk.js','utf8');
 const app = (await read('src/app.js', 'utf8'))
   .replace('/* IMAGES */ {}', () => JSON.stringify(images))
   .replace('/* EXAMPLES */ []', () => JSON.stringify(examples))
+  .replace('/* PHOTO PALETTE */', () => palette)
+  .replace('/* SUBJECT EDITOR */', () => subject)
+  .replace('/* BULK IMPORT */', () => bulk)
   .replace('__APP_VERSION__', packageInfo.version);
 const html = (await read('src/index.html', 'utf8'))
   .replace('/* FONTS */', () => face)
@@ -34,3 +40,12 @@ const html = (await read('src/index.html', 'utf8'))
 
 await mkdir(new URL('dist/', root), { recursive: true });
 await writeFile(new URL('dist/index.html', root), html);
+
+const subjectDir=new URL('dist/subject/',root);
+await mkdir(subjectDir,{recursive:true});
+for (const file of ['worker.mjs','u2netp.onnx','U2NET-LICENSE.txt','ORT-LICENSE.txt']) {
+  await copyFile(new URL('src/subject/'+file,root),new URL(file,subjectDir));
+}
+for (const file of ['ort.wasm.min.mjs','ort-wasm-simd-threaded.mjs','ort-wasm-simd-threaded.wasm']) {
+  await copyFile(new URL('node_modules/onnxruntime-web/dist/'+file,root),new URL(file,subjectDir));
+}

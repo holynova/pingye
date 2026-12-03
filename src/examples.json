@@ -1,5 +1,1020 @@
 [
   {
+    "id": "texture-proof",
+    "name": "线与面 · 纹理印样",
+    "template": 9,
+    "ratio": "wide",
+    "cards": [
+      {
+        "id": "texture-cover",
+        "type": "hero",
+        "title": "线与面",
+        "subtitle": "平面印样手记",
+        "detail": "FIELD PRESS  /  纹理样本",
+        "tone": "ink",
+        "texture": "arcs",
+        "textureStrength": 55
+      },
+      {
+        "id": "texture-edition",
+        "type": "metric",
+        "title": "05",
+        "unit": "款",
+        "subtitle": "纹理印样",
+        "tone": "accent",
+        "texture": "dots",
+        "textureStrength": 43
+      },
+      {
+        "id": "texture-paper",
+        "type": "metric",
+        "title": "180",
+        "unit": "g/m²",
+        "subtitle": "样纸克重",
+        "tone": "soft",
+        "texture": "hatch",
+        "textureStrength": 23
+      },
+      {
+        "id": "texture-light",
+        "type": "quote",
+        "title": "光从圆心向外散开",
+        "subtitle": "放射线",
+        "tone": "paper",
+        "texture": "rays",
+        "textureStrength": 55
+      },
+      {
+        "id": "texture-water",
+        "type": "quote",
+        "title": "潮水留下的等距线",
+        "subtitle": "水波纹",
+        "tone": "accent",
+        "texture": "waves",
+        "textureStrength": 34
+      },
+      {
+        "id": "texture-vessel",
+        "type": "image",
+        "title": "釉色试片",
+        "subtitle": "器皿与网点叠印",
+        "image": "clay",
+        "tone": "paper",
+        "texture": "dots",
+        "textureStrength": 38,
+        "textureDensity": 1
+      },
+      {
+        "id": "texture-blank",
+        "type": "quote",
+        "title": "留一块纸白",
+        "subtitle": "空白对照",
+        "tone": "paper"
+      }
+    ]
+  },
+  {
+    "id": "coffee-24",
+    "name": "手冲咖啡笔记",
+    "template": 11,
+    "ratio": "wide",
+    "themeOverrides": {
+      "11": "amber"
+    },
+    "cards": [
+      {
+        "id": "coffee-24-01",
+        "type": "hero",
+        "title": "手冲咖啡笔记",
+        "subtitle": "一杯浅烘豆的冲煮记录",
+        "detail": "BREW JOURNAL · 试冲样张",
+        "image": "coffee-brew",
+        "tone": "ink"
+      },
+      {
+        "id": "coffee-24-02",
+        "type": "image",
+        "title": "浅烘豆",
+        "subtitle": "本次用豆",
+        "image": "coffee-beans",
+        "tone": "paper"
+      },
+      {
+        "id": "coffee-24-03",
+        "type": "metric",
+        "title": "15",
+        "unit": "g",
+        "subtitle": "咖啡粉量",
+        "tone": "accent"
+      },
+      {
+        "id": "coffee-24-04",
+        "type": "metric",
+        "title": "240",
+        "unit": "g",
+        "subtitle": "总注水量",
+        "tone": "soft"
+      },
+      {
+        "id": "coffee-24-05",
+        "type": "quote",
+        "title": "白色滤纸",
+        "subtitle": "滤材",
+        "tone": "paper"
+      },
+      {
+        "id": "coffee-24-06",
+        "type": "quote",
+        "title": "中细研磨",
+        "subtitle": "刻度记录",
+        "tone": "soft"
+      },
+      {
+        "id": "coffee-24-07",
+        "type": "metric",
+        "title": "92",
+        "unit": "°C",
+        "subtitle": "起始水温",
+        "tone": "ink"
+      },
+      {
+        "id": "coffee-24-08",
+        "type": "image",
+        "title": "吧台记录",
+        "subtitle": "当班手记",
+        "image": "coffee-portrait",
+        "tone": "paper"
+      },
+      {
+        "id": "coffee-24-09",
+        "type": "quote",
+        "title": "热水润纸",
+        "subtitle": "冲煮准备",
+        "tone": "paper"
+      },
+      {
+        "id": "coffee-24-10",
+        "type": "metric",
+        "title": "45",
+        "unit": "g",
+        "subtitle": "第一段 · 闷蒸",
+        "tone": "soft"
+      },
+      {
+        "id": "coffee-24-11",
+        "type": "metric",
+        "title": "30",
+        "unit": "秒",
+        "subtitle": "闷蒸时间",
+        "tone": "accent"
+      },
+      {
+        "id": "coffee-24-12",
+        "type": "quote",
+        "title": "从中心绕向外圈",
+        "subtitle": "注水轨迹",
+        "tone": "soft"
+      },
+      {
+        "id": "coffee-24-13",
+        "type": "metric",
+        "title": "150",
+        "unit": "g",
+        "subtitle": "第二段 · 累计",
+        "tone": "accent"
+      },
+      {
+        "id": "coffee-24-14",
+        "type": "quote",
+        "title": "保持均匀水柱",
+        "subtitle": "注水手法",
+        "tone": "paper"
+      },
+      {
+        "id": "coffee-24-15",
+        "type": "metric",
+        "title": "2:20",
+        "unit": "",
+        "subtitle": "滴滤结束",
+        "tone": "ink"
+      },
+      {
+        "id": "coffee-24-16",
+        "type": "quote",
+        "title": "轻摇分享壶",
+        "subtitle": "出杯",
+        "tone": "soft"
+      },
+      {
+        "id": "coffee-24-17",
+        "type": "quote",
+        "title": "橙皮",
+        "subtitle": "干香",
+        "tone": "paper"
+      },
+      {
+        "id": "coffee-24-18",
+        "type": "quote",
+        "title": "杏子",
+        "subtitle": "入口",
+        "tone": "accent"
+      },
+      {
+        "id": "coffee-24-19",
+        "type": "quote",
+        "title": "蜂蜜",
+        "subtitle": "中段",
+        "tone": "paper"
+      },
+      {
+        "id": "coffee-24-20",
+        "type": "quote",
+        "title": "红茶",
+        "subtitle": "余韵",
+        "tone": "soft"
+      },
+      {
+        "id": "coffee-24-21",
+        "type": "quote",
+        "title": "圆润",
+        "subtitle": "口感",
+        "tone": "paper"
+      },
+      {
+        "id": "coffee-24-22",
+        "type": "quote",
+        "title": "微凉时甜感更清楚",
+        "subtitle": "降温记录",
+        "tone": "ink"
+      },
+      {
+        "id": "coffee-24-23",
+        "type": "quote",
+        "title": "研磨调粗一格",
+        "subtitle": "下次对照",
+        "tone": "paper"
+      },
+      {
+        "id": "coffee-24-24",
+        "type": "quote",
+        "title": "其余条件沿用本次",
+        "subtitle": "复测约定",
+        "tone": "soft"
+      }
+    ]
+  },
+  {
+    "id": "shanghai-36",
+    "name": "上海街拍题单",
+    "template": 11,
+    "ratio": "phone",
+    "themeOverrides": {
+      "11": "slate"
+    },
+    "cards": [
+      {
+        "id": "shanghai-36-01",
+        "type": "hero",
+        "title": "上海街拍题单",
+        "subtitle": "带着相机，走一段看一段",
+        "detail": "SHANGHAI · 图像示意",
+        "image": "shanghai-skyline",
+        "tone": "ink"
+      },
+      {
+        "id": "shanghai-36-02",
+        "type": "image",
+        "title": "江岸",
+        "subtitle": "外滩",
+        "image": "shanghai-bund",
+        "tone": "paper"
+      },
+      {
+        "id": "shanghai-36-03",
+        "type": "quote",
+        "title": "江面留一半",
+        "subtitle": "江岸 · 构图",
+        "tone": "paper"
+      },
+      {
+        "id": "shanghai-36-04",
+        "type": "quote",
+        "title": "桥栏引向远处",
+        "subtitle": "江岸 · 线条",
+        "tone": "soft"
+      },
+      {
+        "id": "shanghai-36-05",
+        "type": "quote",
+        "title": "拍一层水纹",
+        "subtitle": "江岸 · 纹理",
+        "tone": "paper"
+      },
+      {
+        "id": "shanghai-36-06",
+        "type": "quote",
+        "title": "等一艘船入画",
+        "subtitle": "江岸 · 动作",
+        "tone": "ink"
+      },
+      {
+        "id": "shanghai-36-07",
+        "type": "quote",
+        "title": "天际线剪影",
+        "subtitle": "江岸 · 逆光",
+        "tone": "paper"
+      },
+      {
+        "id": "shanghai-36-08",
+        "type": "quote",
+        "title": "对岸与倒影",
+        "subtitle": "江岸 · 对照",
+        "tone": "soft"
+      },
+      {
+        "id": "shanghai-36-09",
+        "type": "quote",
+        "title": "码头石阶",
+        "subtitle": "江岸 · 细节",
+        "tone": "paper"
+      },
+      {
+        "id": "shanghai-36-10",
+        "type": "quote",
+        "title": "横竖各拍一张",
+        "subtitle": "江岸 · 练习",
+        "tone": "accent"
+      },
+      {
+        "id": "shanghai-36-11",
+        "type": "image",
+        "title": "街角",
+        "subtitle": "武康大楼",
+        "image": "shanghai-wukang",
+        "tone": "paper"
+      },
+      {
+        "id": "shanghai-36-12",
+        "type": "quote",
+        "title": "从街对面取景",
+        "subtitle": "街区 · 距离",
+        "tone": "soft"
+      },
+      {
+        "id": "shanghai-36-13",
+        "type": "quote",
+        "title": "仰看阳台",
+        "subtitle": "街区 · 视角",
+        "tone": "paper"
+      },
+      {
+        "id": "shanghai-36-14",
+        "type": "quote",
+        "title": "一扇木窗",
+        "subtitle": "街区 · 材质",
+        "tone": "paper"
+      },
+      {
+        "id": "shanghai-36-15",
+        "type": "quote",
+        "title": "门牌上的字",
+        "subtitle": "街区 · 字形",
+        "tone": "ink"
+      },
+      {
+        "id": "shanghai-36-16",
+        "type": "quote",
+        "title": "转角留白",
+        "subtitle": "街区 · 构图",
+        "tone": "paper"
+      },
+      {
+        "id": "shanghai-36-17",
+        "type": "quote",
+        "title": "梧桐投影",
+        "subtitle": "街区 · 光影",
+        "tone": "soft"
+      },
+      {
+        "id": "shanghai-36-18",
+        "type": "quote",
+        "title": "树与立面",
+        "subtitle": "街区 · 层次",
+        "tone": "paper"
+      },
+      {
+        "id": "shanghai-36-19",
+        "type": "quote",
+        "title": "贴近一块墙砖",
+        "subtitle": "街区 · 特写",
+        "tone": "paper"
+      },
+      {
+        "id": "shanghai-36-20",
+        "type": "quote",
+        "title": "骑车人的背影",
+        "subtitle": "街区 · 动作",
+        "tone": "accent"
+      },
+      {
+        "id": "shanghai-36-21",
+        "type": "quote",
+        "title": "找一把红椅子",
+        "subtitle": "沿街 · 色彩",
+        "tone": "paper"
+      },
+      {
+        "id": "shanghai-36-22",
+        "type": "quote",
+        "title": "同色系招牌",
+        "subtitle": "沿街 · 对照",
+        "tone": "soft"
+      },
+      {
+        "id": "shanghai-36-23",
+        "type": "quote",
+        "title": "橱窗叠影",
+        "subtitle": "沿街 · 反射",
+        "tone": "paper"
+      },
+      {
+        "id": "shanghai-36-24",
+        "type": "quote",
+        "title": "摊位上的手",
+        "subtitle": "沿街 · 局部",
+        "tone": "ink"
+      },
+      {
+        "id": "shanghai-36-25",
+        "type": "quote",
+        "title": "虚焦的车灯",
+        "subtitle": "沿街 · 夜色",
+        "tone": "paper"
+      },
+      {
+        "id": "shanghai-36-26",
+        "type": "quote",
+        "title": "窄巷的纵深",
+        "subtitle": "沿街 · 透视",
+        "tone": "soft"
+      },
+      {
+        "id": "shanghai-36-27",
+        "type": "quote",
+        "title": "雨棚下等一等",
+        "subtitle": "沿街 · 观察",
+        "tone": "paper"
+      },
+      {
+        "id": "shanghai-36-28",
+        "type": "quote",
+        "title": "记录招牌笔画",
+        "subtitle": "沿街 · 字形",
+        "tone": "paper"
+      },
+      {
+        "id": "shanghai-36-29",
+        "type": "quote",
+        "title": "路灯刚亮时",
+        "subtitle": "沿街 · 时间",
+        "tone": "accent"
+      },
+      {
+        "id": "shanghai-36-30",
+        "type": "quote",
+        "title": "一处窗内暖光",
+        "subtitle": "沿街 · 明暗",
+        "tone": "paper"
+      },
+      {
+        "id": "shanghai-36-31",
+        "type": "quote",
+        "title": "留一张空街",
+        "subtitle": "沿街 · 收尾",
+        "tone": "soft"
+      },
+      {
+        "id": "shanghai-36-32",
+        "type": "metric",
+        "title": "3",
+        "unit": "张",
+        "subtitle": "选入组照",
+        "tone": "accent"
+      },
+      {
+        "id": "shanghai-36-33",
+        "type": "quote",
+        "title": "远景开场",
+        "subtitle": "选片 · 起",
+        "tone": "paper"
+      },
+      {
+        "id": "shanghai-36-34",
+        "type": "quote",
+        "title": "人物承接",
+        "subtitle": "选片 · 承",
+        "tone": "soft"
+      },
+      {
+        "id": "shanghai-36-35",
+        "type": "quote",
+        "title": "以细节结束",
+        "subtitle": "选片 · 收",
+        "tone": "paper"
+      },
+      {
+        "id": "shanghai-36-36",
+        "type": "quote",
+        "title": "给组照起个名字",
+        "subtitle": "回家后",
+        "tone": "ink"
+      }
+    ]
+  },
+  {
+    "id": "studio-48",
+    "name": "器物工作室开放日",
+    "template": 11,
+    "ratio": "wide",
+    "themeOverrides": {
+      "11": "clay"
+    },
+    "cards": [
+      {
+        "id": "studio-48-01",
+        "type": "hero",
+        "title": "器物开放日",
+        "subtitle": "六个展区，一张参观手册",
+        "detail": "STUDIO OPEN DAY · 虚构活动",
+        "image": "portrait",
+        "tone": "ink"
+      },
+      {
+        "id": "studio-48-02",
+        "type": "metric",
+        "title": "6",
+        "unit": "区",
+        "subtitle": "展区数量",
+        "tone": "accent"
+      },
+      {
+        "id": "studio-48-03",
+        "type": "metric",
+        "title": "10:00",
+        "unit": "",
+        "subtitle": "开门时间",
+        "tone": "soft"
+      },
+      {
+        "id": "studio-48-04",
+        "type": "metric",
+        "title": "18:00",
+        "unit": "",
+        "subtitle": "闭馆时间",
+        "tone": "ink"
+      },
+      {
+        "id": "studio-48-05",
+        "type": "image",
+        "title": "苔痕器皿",
+        "subtitle": "陶作展区",
+        "image": "clay",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-06",
+        "type": "quote",
+        "title": "捏制小碗",
+        "subtitle": "陶作 · 手法",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-07",
+        "type": "quote",
+        "title": "拉坯杯身",
+        "subtitle": "陶作 · 成型",
+        "tone": "soft"
+      },
+      {
+        "id": "studio-48-08",
+        "type": "quote",
+        "title": "修出圈足",
+        "subtitle": "陶作 · 工序",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-09",
+        "type": "quote",
+        "title": "保留指痕",
+        "subtitle": "陶作 · 肌理",
+        "tone": "accent"
+      },
+      {
+        "id": "studio-48-10",
+        "type": "quote",
+        "title": "青灰釉面",
+        "subtitle": "陶作 · 色样",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-11",
+        "type": "quote",
+        "title": "听两种胎土的声音",
+        "subtitle": "陶作 · 体验",
+        "tone": "soft"
+      },
+      {
+        "id": "studio-48-12",
+        "type": "image",
+        "title": "余温台灯",
+        "subtitle": "灯具展区",
+        "image": "lamp",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-13",
+        "type": "quote",
+        "title": "灯罩内壁",
+        "subtitle": "灯具 · 结构",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-14",
+        "type": "quote",
+        "title": "黄铜旋钮",
+        "subtitle": "灯具 · 配件",
+        "tone": "soft"
+      },
+      {
+        "id": "studio-48-15",
+        "type": "quote",
+        "title": "看桌面光斑",
+        "subtitle": "灯具 · 观察",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-16",
+        "type": "quote",
+        "title": "亚麻电线",
+        "subtitle": "灯具 · 材料",
+        "tone": "ink"
+      },
+      {
+        "id": "studio-48-17",
+        "type": "quote",
+        "title": "按下开关",
+        "subtitle": "灯具 · 体验",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-18",
+        "type": "quote",
+        "title": "借一面白墙试灯",
+        "subtitle": "灯具 · 测试",
+        "tone": "soft"
+      },
+      {
+        "id": "studio-48-19",
+        "type": "image",
+        "title": "浮光纸灯",
+        "subtitle": "纸艺展区",
+        "image": "light",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-20",
+        "type": "quote",
+        "title": "折出山线",
+        "subtitle": "纸艺 · 折法",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-21",
+        "type": "quote",
+        "title": "交替压谷线",
+        "subtitle": "纸艺 · 连接",
+        "tone": "soft"
+      },
+      {
+        "id": "studio-48-22",
+        "type": "quote",
+        "title": "竹篾作骨",
+        "subtitle": "纸艺 · 支撑",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-23",
+        "type": "quote",
+        "title": "侧光看纤维",
+        "subtitle": "纸艺 · 观察",
+        "tone": "accent"
+      },
+      {
+        "id": "studio-48-24",
+        "type": "quote",
+        "title": "留一块试纸",
+        "subtitle": "纸艺 · 取样",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-25",
+        "type": "quote",
+        "title": "记下透光差异",
+        "subtitle": "纸艺 · 记录",
+        "tone": "soft"
+      },
+      {
+        "id": "studio-48-26",
+        "type": "image",
+        "title": "装帧桌",
+        "subtitle": "书籍展区",
+        "image": "book-cover",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-27",
+        "type": "quote",
+        "title": "摸一摸布面",
+        "subtitle": "装帧 · 封面",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-28",
+        "type": "quote",
+        "title": "摊开线装本",
+        "subtitle": "装帧 · 工艺",
+        "tone": "soft"
+      },
+      {
+        "id": "studio-48-29",
+        "type": "quote",
+        "title": "对齐书脊",
+        "subtitle": "装帧 · 细节",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-30",
+        "type": "quote",
+        "title": "比较两种纸重",
+        "subtitle": "装帧 · 对照",
+        "tone": "ink"
+      },
+      {
+        "id": "studio-48-31",
+        "type": "quote",
+        "title": "印一枚藏书章",
+        "subtitle": "装帧 · 体验",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-32",
+        "type": "quote",
+        "title": "带走一张书签",
+        "subtitle": "装帧 · 纪念",
+        "tone": "soft"
+      },
+      {
+        "id": "studio-48-33",
+        "type": "image",
+        "title": "取景台",
+        "subtitle": "影像展区",
+        "image": "camera-dial",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-34",
+        "type": "quote",
+        "title": "布置静物",
+        "subtitle": "拍摄 · 开始",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-35",
+        "type": "quote",
+        "title": "固定一个机位",
+        "subtitle": "拍摄 · 机位",
+        "tone": "soft"
+      },
+      {
+        "id": "studio-48-36",
+        "type": "quote",
+        "title": "换一张灰背景",
+        "subtitle": "拍摄 · 布景",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-37",
+        "type": "quote",
+        "title": "从侧面补光",
+        "subtitle": "拍摄 · 灯位",
+        "tone": "accent"
+      },
+      {
+        "id": "studio-48-38",
+        "type": "quote",
+        "title": "拍下器物落影",
+        "subtitle": "拍摄 · 收尾",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-39",
+        "type": "quote",
+        "title": "选一张小样",
+        "subtitle": "拍摄 · 选片",
+        "tone": "soft"
+      },
+      {
+        "id": "studio-48-40",
+        "type": "image",
+        "title": "手冲吧台",
+        "subtitle": "休息展区",
+        "image": "coffee-brew",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-41",
+        "type": "quote",
+        "title": "闻一闻干香",
+        "subtitle": "吧台 · 风味",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-42",
+        "type": "quote",
+        "title": "翻开留言本",
+        "subtitle": "吧台 · 留言",
+        "tone": "soft"
+      },
+      {
+        "id": "studio-48-43",
+        "type": "quote",
+        "title": "在长桌换座",
+        "subtitle": "吧台 · 交流",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-44",
+        "type": "quote",
+        "title": "为喜欢的器物投票",
+        "subtitle": "吧台 · 票选",
+        "tone": "ink"
+      },
+      {
+        "id": "studio-48-45",
+        "type": "quote",
+        "title": "写下一个问题",
+        "subtitle": "吧台 · 提问",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-46",
+        "type": "quote",
+        "title": "取回随身物品",
+        "subtitle": "离场 · 寄存",
+        "tone": "soft"
+      },
+      {
+        "id": "studio-48-47",
+        "type": "quote",
+        "title": "从庭院出门",
+        "subtitle": "离场 · 路线",
+        "tone": "paper"
+      },
+      {
+        "id": "studio-48-48",
+        "type": "quote",
+        "title": "下次开放日再见",
+        "subtitle": "出口",
+        "tone": "accent"
+      }
+    ]
+  },
+  {
+    "id": "openai",
+    "name": "OpenAI 公司介绍",
+    "template": 9,
+    "ratio": "wide",
+    "cards": [
+      {
+        "id": "openai-1",
+        "type": "hero",
+        "title": "OpenAI",
+        "subtitle": "人工智能研究与部署公司",
+        "tone": "ink",
+        "detail": "COMPANY PROFILE"
+      },
+      {
+        "id": "openai-2",
+        "type": "metric",
+        "title": "2015",
+        "subtitle": "成立年份",
+        "tone": "accent"
+      },
+      {
+        "id": "openai-3",
+        "type": "quote",
+        "title": "让通用人工智能惠及全人类",
+        "subtitle": "使命",
+        "tone": "paper"
+      },
+      {
+        "id": "openai-4",
+        "type": "quote",
+        "title": "ChatGPT",
+        "subtitle": "面向用户的对话产品",
+        "tone": "soft"
+      },
+      {
+        "id": "openai-5",
+        "type": "metric",
+        "title": "2022",
+        "subtitle": "ChatGPT 首次发布",
+        "tone": "soft"
+      },
+      {
+        "id": "openai-6",
+        "type": "quote",
+        "title": "通过 API 将模型接入自己的产品",
+        "subtitle": "开发者平台",
+        "tone": "paper"
+      },
+      {
+        "id": "openai-7",
+        "type": "tags",
+        "title": "研究、产品、安全",
+        "subtitle": "工作领域",
+        "tone": "soft"
+      },
+      {
+        "id": "openai-8",
+        "type": "link",
+        "title": "openai.com/about",
+        "subtitle": "公司资料",
+        "tone": "ink"
+      }
+    ]
+  },
+  {
+    "id": "opus",
+    "name": "Claude Opus 5.5",
+    "template": 10,
+    "ratio": "wide",
+    "cards": [
+      {
+        "id": "opus-1",
+        "type": "hero",
+        "title": "Claude Opus 5.5",
+        "subtitle": "面向编程与知识工作的模型",
+        "tone": "ink",
+        "detail": "ANTHROPIC  /  MODEL PROFILE"
+      },
+      {
+        "id": "opus-2",
+        "type": "metric",
+        "title": "1M",
+        "subtitle": "上下文窗口",
+        "tone": "accent",
+        "unit": "tokens"
+      },
+      {
+        "id": "opus-3",
+        "type": "metric",
+        "title": "128K",
+        "subtitle": "最大输出",
+        "tone": "soft",
+        "unit": "tokens"
+      },
+      {
+        "id": "opus-4",
+        "type": "quote",
+        "title": "文本与图像输入，文本输出",
+        "subtitle": "输入与输出",
+        "tone": "paper"
+      },
+      {
+        "id": "opus-5",
+        "type": "tags",
+        "title": "编程、工具调用、多语言",
+        "subtitle": "能力",
+        "tone": "soft"
+      },
+      {
+        "id": "opus-6",
+        "type": "quote",
+        "title": "claude-opus-5-5",
+        "subtitle": "API 模型 ID",
+        "tone": "paper"
+      },
+      {
+        "id": "opus-7",
+        "type": "link",
+        "title": "anthropic.com/claude/opus",
+        "subtitle": "官方模型介绍",
+        "tone": "ink"
+      }
+    ]
+  },
+  {
     "id": "iphone",
     "name": "iPhone 18 Pro",
     "template": 6,

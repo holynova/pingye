@@ -15,7 +15,7 @@
 ## 截图
 
 <p align="center">
-  <img src="./assets/readme/screenshot-editor.png" width="100%" alt="桌面编辑器：左侧卡片列表，中央是产品设计师林岑的个人海报，右侧是画布设置与六种配色">
+  <img src="./assets/screenshot.png" width="100%" alt="拼页 v0.2.0 编辑器截图">
 </p>
 
 <p align="center">
@@ -66,3 +66,11 @@ src/demo/           样例演示图片（WebP）
 src/fonts/          Geist 字体（OFL）
 scripts/build.mjs   单文件打包
 ```
+
+## v0.2.0
+
+- 批量导入文字或图片，预览拆分出的卡片后再加入画布。
+- 可逐张配置卡片纹理，也能从参考图提取配色。
+- 使用「主体与背景」在浏览器内抠图、换背景和修边。模型资源由本站提供。
+
+![扫码打开拼页](./assets/qr.png)

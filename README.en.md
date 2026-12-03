@@ -15,7 +15,7 @@ Pingye is a browser-based Bento poster editor for personal introductions and por
 ## Screenshots
 
 <p align="center">
-  <img src="./assets/readme/screenshot-editor.png" width="100%" alt="Desktop editor: card list on the left, a personal poster for product designer 林岑 (Lin Cen) in the center, canvas settings and six themes on the right">
+  <img src="./assets/screenshot.png" width="100%" alt="Pingye v0.2.0 editor screenshot">
 </p>
 
 <p align="center">
@@ -66,3 +66,11 @@ src/demo/           Example demo images (WebP)
 src/fonts/          Geist font (OFL)
 scripts/build.mjs   Single-file bundling
 ```
+
+## v0.2.0
+
+- Import text or images in bulk and review the cards before adding them.
+- Adjust textures per card and derive palettes from a reference image.
+- Remove or replace image backgrounds in the browser with the bundled model.
+
+![QR code for Pingye](./assets/qr.png)
